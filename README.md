@@ -111,7 +111,6 @@ Reproducing Wei et al. (2022) on `Qwen3.5-4B` across 15 classic trap puzzles + 7
 mcp-select-bench-github/
 ├── README.md                              # Overview, results, quickstart & citation
 ├── PAPER.md                               # Full formal technical report (preprint-ready)
-├── PUBLISHING_GUIDE_RU.md                 # Step-by-step publishing guide (GitHub, Zenodo, HF, etc.)
 ├── LICENSE                                # MIT License
 ├── assets/                                # Static SVGs rendered in README
 │   ├── v2_accuracy_scaling.svg
