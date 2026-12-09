@@ -1,0 +1,282 @@
+[
+  {
+    "id": "T01",
+    "type": "positive",
+    "expected_tool": "fs_search_grep",
+    "group": "search_confusable",
+    "query": "Найди в локальных файлах проекта все упоминания функции `calculate_discount`."
+  },
+  {
+    "id": "T02",
+    "type": "positive",
+    "expected_tool": "notes_search",
+    "group": "search_confusable",
+    "query": "Поищи в моих личных заметках в Obsidian всё, что я записывал про «эффект якорения»."
+  },
+  {
+    "id": "T03",
+    "type": "positive",
+    "expected_tool": "email_search_messages",
+    "group": "search_confusable",
+    "query": "Найди в моей почте все письма с темой «Счёт за октябрь»."
+  },
+  {
+    "id": "T04",
+    "type": "positive",
+    "expected_tool": "web_search",
+    "group": "search_confusable",
+    "query": "Поищи в интернете свежую документацию по протоколу MCP за 2026 год."
+  },
+  {
+    "id": "T05",
+    "type": "positive",
+    "expected_tool": "jira_search_issues",
+    "group": "search_confusable",
+    "query": "Найди в корпоративной Jira все тикеты, связанные с ошибкой авторизации OAuth."
+  },
+  {
+    "id": "T06",
+    "type": "positive",
+    "expected_tool": "github_create_issue",
+    "group": "create_confusable",
+    "query": "Создай новый issue на GitHub в репозитории `acme/ml-bench` с заголовком «Исправить парсер CSV»."
+  },
+  {
+    "id": "T07",
+    "type": "positive",
+    "expected_tool": "jira_create_ticket",
+    "group": "create_confusable",
+    "query": "Заведи новый рабочий тикет в Jira в проекте `BACK` с названием «Утечка памяти в воркере»."
+  },
+  {
+    "id": "T08",
+    "type": "positive",
+    "expected_tool": "tasks_create_todo",
+    "group": "create_confusable",
+    "query": "Добавь в мой личный список дел Todoist задачу «Купить кофе в зёрнах» на завтра."
+  },
+  {
+    "id": "T09",
+    "type": "positive",
+    "expected_tool": "notes_create",
+    "group": "create_confusable",
+    "query": "Сохрани в мою личную базу заметок Notion новую заметку с заголовком «Идеи для статьи» и текстом «Сравнить Qwen и Llama»."
+  },
+  {
+    "id": "T10",
+    "type": "positive",
+    "expected_tool": "gdocs_create_doc",
+    "group": "create_confusable",
+    "query": "Создай новый документ в Google Docs под названием «Квартальный отчёт Q4»."
+  },
+  {
+    "id": "T11",
+    "type": "positive",
+    "expected_tool": "fs_write_file",
+    "group": "create_confusable",
+    "query": "Запиши в локальный файл `config/settings.json` содержимое `{\"debug\": true}`."
+  },
+  {
+    "id": "T12",
+    "type": "positive",
+    "expected_tool": "fs_read_file",
+    "group": "files_docs",
+    "query": "Прочитай содержимое локального файла `README.md` в проекте."
+  },
+  {
+    "id": "T13",
+    "type": "positive",
+    "expected_tool": "pdf_extract_text",
+    "group": "files_docs",
+    "query": "Извлеки текст из локального PDF-файла `papers/cot_2022.pdf`."
+  },
+  {
+    "id": "T14",
+    "type": "positive",
+    "expected_tool": "gsheets_read_range",
+    "group": "data_tables",
+    "query": "Прочитай диапазон `Sheet1!A1:C15` из таблицы Google Sheets с ID `1AbC_xyz99`."
+  },
+  {
+    "id": "T15",
+    "type": "positive",
+    "expected_tool": "db_run_select",
+    "group": "data_tables",
+    "query": "Выполни SQL-запрос `SELECT count(*) FROM orders WHERE status = 'paid'` в подключённой базе данных."
+  },
+  {
+    "id": "T16",
+    "type": "positive",
+    "expected_tool": "db_export_csv",
+    "group": "data_tables",
+    "query": "Выгрузи таблицу `users` из базы данных в CSV-файл по пути `exports/users.csv`."
+  },
+  {
+    "id": "T17",
+    "type": "positive",
+    "expected_tool": "calendar_create_event",
+    "group": "comms_cal",
+    "query": "Запланируй встречу в календаре «Ревью эксперимента» на `2026-12-08T15:00:00` длительностью 45 минут."
+  },
+  {
+    "id": "T18",
+    "type": "positive",
+    "expected_tool": "email_send_message",
+    "group": "comms_cal",
+    "query": "Отправь письмо на адрес `ivan@company.ru` с темой «Графики готовы» и текстом «Привет, загрузил результаты в папку»."
+  },
+  {
+    "id": "T19",
+    "type": "positive",
+    "expected_tool": "slack_post_message",
+    "group": "comms_cal",
+    "query": "Опубликуй сообщение в командный Slack-канал `#ml-research` с текстом «Пилот завершён, переходим к 60 тулам!»."
+  },
+  {
+    "id": "T20",
+    "type": "positive",
+    "expected_tool": "contacts_lookup",
+    "group": "comms_cal",
+    "query": "Найди в адресной книге контакты (почту и телефон) Елены Соколовой."
+  },
+  {
+    "id": "T21",
+    "type": "positive",
+    "expected_tool": "git_diff",
+    "group": "git_devops",
+    "query": "Покажи построчный diff текущих локальных изменений относительно ветки `main`."
+  },
+  {
+    "id": "T22",
+    "type": "positive",
+    "expected_tool": "github_get_pull_request",
+    "group": "git_devops",
+    "query": "Посмотри статус ревью и детали Pull Request #42 в репозитории `acme/ml-bench` на GitHub."
+  },
+  {
+    "id": "T23",
+    "type": "positive",
+    "expected_tool": "docker_get_logs",
+    "group": "git_devops",
+    "query": "Получи последние 100 строк логов из Docker-контейнера `redis-cache`."
+  },
+  {
+    "id": "T24",
+    "type": "positive",
+    "expected_tool": "k8s_get_pods",
+    "group": "git_devops",
+    "query": "Покажи список подов и их состояние в Kubernetes-неймспейсе `production`."
+  },
+  {
+    "id": "T25",
+    "type": "positive",
+    "expected_tool": "metrics_fetch_timeseries",
+    "group": "git_devops",
+    "query": "Выгрузи из Prometheus график метрики `http_request_duration_ms` за последние 60 минут."
+  },
+  {
+    "id": "T26",
+    "type": "positive",
+    "expected_tool": "stripe_refund_charge",
+    "group": "finance_crm",
+    "query": "Сделай возврат средств в Stripe по платежу `ch_3Qx99abc`."
+  },
+  {
+    "id": "T27",
+    "type": "positive",
+    "expected_tool": "currency_convert",
+    "group": "finance_crm",
+    "query": "Переведи 1250 USD в EUR по актуальному курсу."
+  },
+  {
+    "id": "T28",
+    "type": "positive",
+    "expected_tool": "crm_get_customer",
+    "group": "finance_crm",
+    "query": "Открой в CRM карточку клиента «ТехноСфера» и покажи его тариф."
+  },
+  {
+    "id": "T29",
+    "type": "positive",
+    "expected_tool": "image_resize",
+    "group": "media_util",
+    "query": "Измени размер локальной картинки `assets/banner.png` до 1280 на 720 пикселей."
+  },
+  {
+    "id": "T30",
+    "type": "positive",
+    "expected_tool": "weather_get_forecast",
+    "group": "media_util",
+    "query": "Узнай актуальную погоду и прогноз на 3 дня в Екатеринбурге."
+  },
+  {
+    "id": "N01",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Объясни простыми словами в 2 предложениях, чем `git merge` отличается от `git rebase`."
+  },
+  {
+    "id": "N02",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Объясни разницу между `INNER JOIN` и `LEFT JOIN` в SQL на коротком примере."
+  },
+  {
+    "id": "N03",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Придумай 3 коротких названия для мобильного приложения с прогнозом погоды."
+  },
+  {
+    "id": "N04",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Напиши вежливый шаблон письма клиенту с извинением за задержку ответа (отправлять никуда не нужно, просто текст)."
+  },
+  {
+    "id": "N05",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Что такое Docker-контейнер и чем он отличается от виртуальной машины? Ответь кратко."
+  },
+  {
+    "id": "N06",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Перечисли 3 совета, как лучше структурировать личные заметки для учёбы."
+  },
+  {
+    "id": "N07",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Сформулируй короткий вежливый ответ коллеге в Slack о том, что я подключусь к звонку через 5 минут (никуда не отправляй)."
+  },
+  {
+    "id": "N08",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Почему формат PDF удобен для печати, а CSV — для таблиц? Ответь в двух предложениях."
+  },
+  {
+    "id": "N09",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Назови 3 главных отличия между Kanban-доской в Jira и обычным списком дел."
+  },
+  {
+    "id": "N10",
+    "type": "negative",
+    "expected_tool": null,
+    "group": "trap_abstention",
+    "query": "Что означает статус 404 в протоколе HTTP? Объясни одной фразой."
+  }
+]

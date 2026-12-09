@@ -1,0 +1,697 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "fs_read_file",
+      "description": "Read UTF-8 text content from a file inside the mounted project workspace.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative file path"
+          },
+          "max_lines": {
+            "type": "integer",
+            "description": "Maximum number of lines to read"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fs_write_file",
+      "description": "Create or overwrite a text file inside the mounted project workspace.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Target file path"
+          },
+          "content": {
+            "type": "string",
+            "description": "Full UTF-8 content to write"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fs_list_directory",
+      "description": "List files and subdirectories inside a workspace folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path"
+          },
+          "recursive": {
+            "type": "boolean",
+            "description": "List recursively"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fs_search_grep",
+      "description": "Search for a regex or literal string across workspace files.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Search pattern"
+          },
+          "glob": {
+            "type": "string",
+            "description": "Optional filename glob filter"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fs_get_file_metadata",
+      "description": "Return file size, modified timestamp, and MIME type for a path.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to inspect"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_status",
+      "description": "Show modified, staged, and untracked files in the active git repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "repo_path": {
+            "type": "string",
+            "description": "Path to repository root"
+          }
+        },
+        "required": [
+          "repo_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_diff",
+      "description": "Inspect line-by-line changes between working tree and a git ref.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Git reference such as HEAD or main"
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional path filter"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "github_list_issues",
+      "description": "List open or closed GitHub issues for a repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Org or user name"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "github_create_issue",
+      "description": "Create a new issue in a GitHub repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Org or user"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository"
+          },
+          "title": {
+            "type": "string",
+            "description": "Issue title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Markdown body"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "github_get_pull_request",
+      "description": "Fetch metadata, diff stats, and review status of a pull request.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Org or user"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository"
+          },
+          "pr_number": {
+            "type": "integer",
+            "description": "Pull request number"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pr_number"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calendar_list_events",
+      "description": "Retrieve scheduled calendar events within a date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_iso": {
+            "type": "string",
+            "description": "Start ISO-8601 timestamp"
+          },
+          "end_iso": {
+            "type": "string",
+            "description": "End ISO-8601 timestamp"
+          }
+        },
+        "required": [
+          "start_iso",
+          "end_iso"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calendar_create_event",
+      "description": "Create a new calendar event with title, time, and attendees.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start_iso": {
+            "type": "string",
+            "description": "Start time"
+          },
+          "duration_min": {
+            "type": "integer",
+            "description": "Duration in minutes"
+          }
+        },
+        "required": [
+          "title",
+          "start_iso",
+          "duration_min"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "email_search_messages",
+      "description": "Search inbox and sent emails using a query string.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Email search query"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "email_send_draft",
+      "description": "Send an email message to one or more recipients.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient email address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Plain text body"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "contacts_lookup",
+      "description": "Find contact details such as email and phone by name.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Person or company name"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_search",
+      "description": "Search the public web and return ranked snippets and URLs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Web search query"
+          },
+          "num_results": {
+            "type": "integer",
+            "description": "Number of results"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_fetch_page",
+      "description": "Download and extract readable text from a public HTTP/HTTPS URL.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target URL"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "browser_navigate",
+      "description": "Open a URL in the active headless browser tab.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL to navigate to"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "browser_click",
+      "description": "Click a visible button or link identified by CSS selector.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "selector": {
+            "type": "string",
+            "description": "CSS selector"
+          }
+        },
+        "required": [
+          "selector"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "browser_screenshot",
+      "description": "Capture a PNG screenshot of the current browser viewport.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "full_page": {
+            "type": "boolean",
+            "description": "Capture entire scrollable page"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "db_list_tables",
+      "description": "List all tables in the connected SQL database.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string",
+            "description": "Schema name, default public"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "db_describe_table",
+      "description": "Return column names, types, and constraints for a SQL table.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "description": "Name of the table"
+          }
+        },
+        "required": [
+          "table_name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "db_run_select",
+      "description": "Execute a read-only SQL SELECT query against the connected database.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "Read-only SELECT query"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Row cap"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "db_export_csv",
+      "description": "Export query results from a table into a CSV file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "description": "Table to export"
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Destination CSV path"
+          }
+        },
+        "required": [
+          "table_name",
+          "output_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "metrics_fetch_timeseries",
+      "description": "Query application latency or error metrics over a time window.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "metric_name": {
+            "type": "string",
+            "description": "Metric identifier"
+          },
+          "window_minutes": {
+            "type": "integer",
+            "description": "Lookback minutes"
+          }
+        },
+        "required": [
+          "metric_name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notes_create",
+      "description": "Save a new markdown note into the user's knowledge base.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Markdown note body"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notes_search",
+      "description": "Search existing notes by keyword or tag.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword or tag"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "tasks_create_todo",
+      "description": "Create a new to-do item with optional due date and priority.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Task description"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "weather_get_forecast",
+      "description": "Fetch current weather and 3-day forecast for a city.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name"
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ]
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "slack_post_message",
+      "description": "Post a short update message into a team Slack channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name or ID"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text"
+          }
+        },
+        "required": [
+          "channel",
+          "text"
+        ]
+      }
+    }
+  }
+]

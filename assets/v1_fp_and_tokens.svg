@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="14" fill="#0f172a"/>
+  <rect x="1" y="1" width="818" height="338" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="36" y="40" fill="#f8fafc" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">The Hidden Tokenizer Tax: Identical 60 MCP JSON Schemas Across 3 Families</text>
+  <text x="36" y="61" fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Llama-3.1-8B consumes +33% more prompt tokens and +69% higher median latency than at k=5 (Qwen3.5-4B: +25%)</text>
+
+  <!-- Legend -->
+  <rect x="36" y="76" width="12" height="12" rx="3" fill="#f87171"/>
+  <text x="54" y="86" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12">Llama-3.1-8B (7,170 tok @ k=60)</text>
+  <rect x="290" y="76" width="12" height="12" rx="3" fill="#38bdf8"/>
+  <text x="308" y="86" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12">Qwen3.5-4B (5,494 tok @ k=60)</text>
+  <rect x="545" y="76" width="12" height="12" rx="3" fill="#34d399"/>
+  <text x="563" y="86" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12">Ministral-8B (5,378 tok @ k=60)</text>
+
+  <!-- Grid: y 112 (8000) to 288 (0) -> 176px / 8000 -->
+  <g stroke="#334155" stroke-width="1">
+    <line x1="85" y1="112" x2="770" y2="112"/>
+    <line x1="85" y1="156" x2="770" y2="156"/>
+    <line x1="85" y1="200" x2="770" y2="200"/>
+    <line x1="85" y1="244" x2="770" y2="244"/>
+    <line x1="85" y1="288" x2="770" y2="288"/>
+  </g>
+  <g fill="#94a3b8" font-family="Segoe UI, Arial" font-size="11.5" text-anchor="end">
+    <text x="76" y="116">8,000</text>
+    <text x="76" y="160">6,000</text>
+    <text x="76" y="204">4,000</text>
+    <text x="76" y="248">2,000</text>
+    <text x="76" y="292">0</text>
+  </g>
+  <g fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12.5" font-weight="600" text-anchor="middle">
+    <text x="150" y="314">k = 5</text>
+    <text x="340" y="314">k = 15</text>
+    <text x="530" y="314">k = 30</text>
+    <text x="720" y="314">k = 60</text>
+  </g>
+
+  <!-- Llama: 826(269.8), 1972(244.6), 3722(206.1), 7170(130.3) -->
+  <polyline fill="none" stroke="#f87171" stroke-width="3.2" points="150,269.8 340,244.6 530,206.1 720,130.3"/>
+  <circle cx="150" cy="269.8" r="5" fill="#f87171"/><circle cx="340" cy="244.6" r="5" fill="#f87171"/>
+  <circle cx="530" cy="206.1" r="5" fill="#f87171"/><circle cx="720" cy="130.3" r="5" fill="#f87171"/>
+  <text x="720" y="121" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="12" font-weight="700" text-anchor="middle">7,170 tok (+33%)</text>
+
+  <!-- Qwen: 772(271.0), 1625(252.2), 2928(223.6), 5494(167.1) -->
+  <polyline fill="none" stroke="#38bdf8" stroke-width="3.2" points="150,271.0 340,252.2 530,223.6 720,167.1"/>
+  <circle cx="150" cy="271.0" r="5" fill="#38bdf8"/><circle cx="340" cy="252.2" r="5" fill="#38bdf8"/>
+  <circle cx="530" cy="223.6" r="5" fill="#38bdf8"/><circle cx="720" cy="167.1" r="5" fill="#38bdf8"/>
+  <text x="720" y="157" fill="#7dd3fc" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" text-anchor="middle">5,494 tok</text>
+
+  <!-- Ministral: 597(274.9), 1460(255.9), 2780(226.8), 5378(169.7) -->
+  <polyline fill="none" stroke="#34d399" stroke-width="3.2" stroke-dasharray="6,4" points="150,274.9 340,255.9 530,226.8 720,169.7"/>
+  <circle cx="150" cy="274.9" r="5" fill="#34d399"/><circle cx="340" cy="255.9" r="5" fill="#34d399"/>
+  <circle cx="530" cy="226.8" r="5" fill="#34d399"/><circle cx="720" cy="169.7" r="5" fill="#34d399"/>
+  <text x="720" y="187" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" text-anchor="middle">5,378 tok</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+  <rect width="820" height="380" rx="14" fill="#0f172a"/>
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#f8fafc" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">MCP-Select-Bench v2 (Hard Mode): Overall Accuracy vs. Connected MCP Tools (k)</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">40 hard tasks x 4 tool loads (480 isolated runs) | RTX 4070 Ti 12 GB | temperature = 0 | reasoning_effort = "none"</text>
+
+  <!-- Legend -->
+  <rect x="36" y="80" width="12" height="12" rx="3" fill="#38bdf8"/>
+  <text x="54" y="90" fill="#e2e8f0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Qwen3.5-4B (2026, 4B) — 93.8% avg</text>
+
+  <rect x="300" y="80" width="12" height="12" rx="3" fill="#fbbf24"/>
+  <text x="318" y="90" fill="#e2e8f0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Ministral-8B-2410 (2024, 8B) — 71.9% avg</text>
+
+  <rect x="595" y="80" width="12" height="12" rx="3" fill="#f87171"/>
+  <text x="613" y="90" fill="#e2e8f0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Llama-3.1-8B (2024, 8B) — 50.0% avg</text>
+
+  <!-- Grid lines: y from 120 (100%) to 320 (0%) -> 2px per 1% -->
+  <g stroke="#334155" stroke-width="1">
+    <line x1="80" y1="120" x2="770" y2="120"/>
+    <line x1="80" y1="170" x2="770" y2="170"/>
+    <line x1="80" y1="220" x2="770" y2="220"/>
+    <line x1="80" y1="270" x2="770" y2="270"/>
+    <line x1="80" y1="320" x2="770" y2="320"/>
+  </g>
+  <g fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">
+    <text x="70" y="124">100%</text>
+    <text x="70" y="174">75%</text>
+    <text x="70" y="224">50%</text>
+    <text x="70" y="274">25%</text>
+    <text x="70" y="324">0%</text>
+  </g>
+  <g fill="#cbd5e1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="150" y="348">k = 5 tools</text>
+    <text x="340" y="348">k = 15 tools</text>
+    <text x="530" y="348">k = 30 tools</text>
+    <text x="720" y="348">k = 60 tools</text>
+  </g>
+
+  <!-- Qwen3.5-4B: 97.5(125), 92.5(135), 92.5(135), 92.5(135) -->
+  <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" points="150,125 340,135 530,135 720,135"/>
+  <circle cx="150" cy="125" r="5.5" fill="#38bdf8"/>
+  <circle cx="340" cy="135" r="5.5" fill="#38bdf8"/>
+  <circle cx="530" cy="135" r="5.5" fill="#38bdf8"/>
+  <circle cx="720" cy="135" r="5.5" fill="#38bdf8"/>
+  <g fill="#7dd3fc" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="150" y="114">97.5%</text>
+    <text x="340" y="124">92.5%</text>
+    <text x="530" y="124">92.5%</text>
+    <text x="720" y="124">92.5%</text>
+  </g>
+
+  <!-- Ministral-8B: 77.5(165), 75.0(170), 70.0(180), 65.0(190) -->
+  <polyline fill="none" stroke="#fbbf24" stroke-width="3.5" points="150,165 340,170 530,180 720,190"/>
+  <circle cx="150" cy="165" r="5.5" fill="#fbbf24"/>
+  <circle cx="340" cy="170" r="5.5" fill="#fbbf24"/>
+  <circle cx="530" cy="180" r="5.5" fill="#fbbf24"/>
+  <circle cx="720" cy="190" r="5.5" fill="#fbbf24"/>
+  <g fill="#fde68a" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="150" y="154">77.5%</text>
+    <text x="340" y="159">75.0%</text>
+    <text x="530" y="169">70.0%</text>
+    <text x="720" y="179">65.0%</text>
+  </g>
+
+  <!-- Llama-3.1-8B: 50.0(220) flat -->
+  <polyline fill="none" stroke="#f87171" stroke-width="3.5" stroke-dasharray="7,5" points="150,220 340,220 530,220 720,220"/>
+  <circle cx="150" cy="220" r="5.5" fill="#f87171"/>
+  <circle cx="340" cy="220" r="5.5" fill="#f87171"/>
+  <circle cx="530" cy="220" r="5.5" fill="#f87171"/>
+  <circle cx="720" cy="220" r="5.5" fill="#f87171"/>
+  <g fill="#fca5a5" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="150" y="240">50.0%</text>
+    <text x="340" y="240">50.0%</text>
+    <text x="530" y="240">50.0%</text>
+    <text x="720" y="240">50.0%</text>
+  </g>
+</svg>

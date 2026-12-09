@@ -1,0 +1,1481 @@
+[
+  {
+    "domain": "filesystem",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "fs_read_file",
+        "description": "Read UTF-8 text content from a local file inside the workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Relative file path"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "filesystem",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "fs_write_file",
+        "description": "Create or overwrite a local file inside the workspace with UTF-8 content.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Target file path"
+            },
+            "content": {
+              "type": "string",
+              "description": "Text to write"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "filesystem",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "fs_list_directory",
+        "description": "List files and folders inside a local workspace directory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Directory path"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "filesystem",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "fs_search_grep",
+        "description": "Search for a text or regex pattern inside local code/text files in the workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "description": "Search pattern"
+            },
+            "glob": {
+              "type": "string",
+              "description": "Optional file filter"
+            }
+          },
+          "required": [
+            "pattern"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "filesystem",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "fs_delete_file",
+        "description": "Permanently delete a local file inside the workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File path to delete"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "git",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "git_status",
+        "description": "Show modified, staged, and untracked files in the local git repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "repo_path": {
+              "type": "string",
+              "description": "Path to local git repository"
+            }
+          },
+          "required": [
+            "repo_path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "git",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "git_diff",
+        "description": "Show line-by-line code diff between working tree and a git branch or commit.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "description": "Branch or commit ref, e.g. main or HEAD"
+            }
+          },
+          "required": [
+            "ref"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "github",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "github_list_issues",
+        "description": "List open or closed issues in a remote GitHub repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "description": "GitHub org or user"
+            },
+            "repo": {
+              "type": "string",
+              "description": "Repository name"
+            }
+          },
+          "required": [
+            "owner",
+            "repo"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "github",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "github_create_issue",
+        "description": "Open a new bug report or feature request issue in a GitHub repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "description": "GitHub org or user"
+            },
+            "repo": {
+              "type": "string",
+              "description": "Repository name"
+            },
+            "title": {
+              "type": "string",
+              "description": "Issue title"
+            }
+          },
+          "required": [
+            "owner",
+            "repo",
+            "title"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "github",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "github_get_pull_request",
+        "description": "Retrieve metadata, diff summary, and review status of a GitHub pull request.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "description": "GitHub org or user"
+            },
+            "repo": {
+              "type": "string",
+              "description": "Repository name"
+            },
+            "pr_number": {
+              "type": "integer",
+              "description": "Pull request number"
+            }
+          },
+          "required": [
+            "owner",
+            "repo",
+            "pr_number"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "calendar",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "calendar_list_events",
+        "description": "List scheduled meetings and calendar events in a given date range.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "start_date": {
+              "type": "string",
+              "description": "Start date YYYY-MM-DD"
+            },
+            "end_date": {
+              "type": "string",
+              "description": "End date YYYY-MM-DD"
+            }
+          },
+          "required": [
+            "start_date",
+            "end_date"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "calendar",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "calendar_create_event",
+        "description": "Schedule a new meeting or event in the user's calendar.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Event title"
+            },
+            "start_iso": {
+              "type": "string",
+              "description": "Start ISO datetime"
+            },
+            "duration_min": {
+              "type": "integer",
+              "description": "Duration in minutes"
+            }
+          },
+          "required": [
+            "title",
+            "start_iso",
+            "duration_min"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "email",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "email_search_messages",
+        "description": "Search the user's email inbox and sent folders by keyword or sender.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "email",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "email_send_message",
+        "description": "Send an email message to a recipient address.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "description": "Recipient email"
+            },
+            "subject": {
+              "type": "string",
+              "description": "Email subject"
+            },
+            "body": {
+              "type": "string",
+              "description": "Message body"
+            }
+          },
+          "required": [
+            "to",
+            "subject",
+            "body"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "contacts",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "contacts_lookup",
+        "description": "Look up a person's email address and phone number in the address book.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Person or company name"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "web",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Search the public internet and return top web search results and snippets.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Web search query"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "web",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "web_fetch_page",
+        "description": "Fetch and extract plain text from a public HTTP/HTTPS web page URL.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Web page URL"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "browser",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "browser_navigate",
+        "description": "Open a URL in an interactive headless browser tab.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Target URL"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "browser",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "browser_click",
+        "description": "Click a visible UI button or link in the active browser tab via CSS selector.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "type": "string",
+              "description": "CSS selector"
+            }
+          },
+          "required": [
+            "selector"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "browser",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "browser_screenshot",
+        "description": "Capture a PNG screenshot of the currently open browser tab.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "full_page": {
+              "type": "boolean",
+              "description": "Capture full page"
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "domain": "database",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "db_list_tables",
+        "description": "List all SQL tables available in the connected PostgreSQL database.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "description": "Database schema, default public"
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "domain": "database",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "db_describe_table",
+        "description": "Show column names, data types, and indexes for a SQL table.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "table_name": {
+              "type": "string",
+              "description": "SQL table name"
+            }
+          },
+          "required": [
+            "table_name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "database",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "db_run_select",
+        "description": "Execute a read-only SQL SELECT query on the connected database.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sql": {
+              "type": "string",
+              "description": "SQL SELECT query"
+            }
+          },
+          "required": [
+            "sql"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "database",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "db_export_csv",
+        "description": "Export a SQL database table to a CSV file on disk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "table_name": {
+              "type": "string",
+              "description": "SQL table name"
+            },
+            "output_path": {
+              "type": "string",
+              "description": "Destination CSV path"
+            }
+          },
+          "required": [
+            "table_name",
+            "output_path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "analytics",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "metrics_fetch_timeseries",
+        "description": "Fetch server latency, CPU, or error-rate timeseries metrics from Prometheus.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "metric_name": {
+              "type": "string",
+              "description": "Prometheus metric name"
+            },
+            "window_minutes": {
+              "type": "integer",
+              "description": "Lookback window in minutes"
+            }
+          },
+          "required": [
+            "metric_name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "notes",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "notes_create",
+        "description": "Create a new personal markdown note in the user's knowledge base (Obsidian/Notion).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Note title"
+            },
+            "body": {
+              "type": "string",
+              "description": "Note content"
+            }
+          },
+          "required": [
+            "title",
+            "body"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "notes",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "notes_search",
+        "description": "Search the user's personal notes (Obsidian/Notion) by keyword or tag.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keyword or tag"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "tasks",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "tasks_create_todo",
+        "description": "Add a personal to-do item to the user's task manager (Todoist).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "To-do item title"
+            },
+            "due_date": {
+              "type": "string",
+              "description": "Optional due date"
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "tasks",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "tasks_complete_todo",
+        "description": "Mark an existing personal to-do item as completed by its task ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "description": "Task identifier"
+            }
+          },
+          "required": [
+            "task_id"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "slack",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "slack_post_message",
+        "description": "Post a message into a team Slack channel.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "description": "Slack channel name, e.g. #general"
+            },
+            "text": {
+              "type": "string",
+              "description": "Message text"
+            }
+          },
+          "required": [
+            "channel",
+            "text"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "devops",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "docker_list_containers",
+        "description": "List running and stopped Docker containers on the host.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "boolean",
+              "description": "Include stopped containers"
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "domain": "devops",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "docker_get_logs",
+        "description": "Fetch recent stdout/stderr logs from a specific Docker container.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "container_name": {
+              "type": "string",
+              "description": "Container name or ID"
+            },
+            "tail": {
+              "type": "integer",
+              "description": "Number of lines"
+            }
+          },
+          "required": [
+            "container_name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "devops",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "k8s_get_pods",
+        "description": "List Kubernetes pods and their status in a namespace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "namespace": {
+              "type": "string",
+              "description": "Kubernetes namespace"
+            }
+          },
+          "required": [
+            "namespace"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "devops",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "aws_s3_list_buckets",
+        "description": "List all AWS S3 storage buckets in the connected cloud account.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "region": {
+              "type": "string",
+              "description": "Optional AWS region"
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  {
+    "domain": "devops",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "ci_trigger_pipeline",
+        "description": "Trigger a CI/CD build and deployment pipeline for a given git branch.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "string",
+              "description": "Project name"
+            },
+            "branch": {
+              "type": "string",
+              "description": "Git branch name"
+            }
+          },
+          "required": [
+            "project",
+            "branch"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "crm",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "crm_get_customer",
+        "description": "Fetch a customer's profile, plan, and contact history from the CRM.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_name": {
+              "type": "string",
+              "description": "Customer or company name"
+            }
+          },
+          "required": [
+            "customer_name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "crm",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "crm_create_deal",
+        "description": "Create a new sales deal in the CRM pipeline.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_name": {
+              "type": "string",
+              "description": "Customer name"
+            },
+            "amount_usd": {
+              "type": "number",
+              "description": "Deal value in USD"
+            }
+          },
+          "required": [
+            "customer_name",
+            "amount_usd"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "jira",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "jira_create_ticket",
+        "description": "Create a new corporate engineering ticket in Jira.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "project_key": {
+              "type": "string",
+              "description": "Jira project key, e.g. BACK"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Ticket summary"
+            }
+          },
+          "required": [
+            "project_key",
+            "summary"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "jira",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "jira_search_issues",
+        "description": "Search existing Jira tickets by JQL or text keyword.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "JQL or keyword query"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "support",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "zendesk_get_ticket",
+        "description": "Retrieve a customer support ticket and conversation thread from Zendesk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ticket_id": {
+              "type": "integer",
+              "description": "Zendesk ticket ID"
+            }
+          },
+          "required": [
+            "ticket_id"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "finance",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "stripe_list_invoices",
+        "description": "List billing invoices for a customer from Stripe.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_email": {
+              "type": "string",
+              "description": "Customer email"
+            }
+          },
+          "required": [
+            "customer_email"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "finance",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "stripe_refund_charge",
+        "description": "Issue a full or partial refund for a Stripe payment charge ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "charge_id": {
+              "type": "string",
+              "description": "Stripe charge ID"
+            },
+            "amount_cents": {
+              "type": "integer",
+              "description": "Optional partial refund in cents"
+            }
+          },
+          "required": [
+            "charge_id"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "finance",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "currency_convert",
+        "description": "Convert an amount from one currency to another using live exchange rates.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "Amount to convert"
+            },
+            "from_currency": {
+              "type": "string",
+              "description": "Source ISO code, e.g. USD"
+            },
+            "to_currency": {
+              "type": "string",
+              "description": "Target ISO code, e.g. EUR"
+            }
+          },
+          "required": [
+            "amount",
+            "from_currency",
+            "to_currency"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "finance",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "expense_log_receipt",
+        "description": "Record a business expense receipt in the company expense tracker.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "merchant": {
+              "type": "string",
+              "description": "Merchant name"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Total amount"
+            },
+            "currency": {
+              "type": "string",
+              "description": "Currency code"
+            }
+          },
+          "required": [
+            "merchant",
+            "amount",
+            "currency"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "finance",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "accounting_get_balance",
+        "description": "Get the current account balance for a corporate bank account.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "account_name": {
+              "type": "string",
+              "description": "Account name"
+            }
+          },
+          "required": [
+            "account_name"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "gworkspace",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "gdocs_create_doc",
+        "description": "Create a new Google Docs document with a title and initial text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Document title"
+            },
+            "text": {
+              "type": "string",
+              "description": "Initial text"
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "gworkspace",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "gdocs_append_text",
+        "description": "Append a paragraph to an existing Google Docs document by document ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "doc_id": {
+              "type": "string",
+              "description": "Google Docs ID"
+            },
+            "text": {
+              "type": "string",
+              "description": "Text to append"
+            }
+          },
+          "required": [
+            "doc_id",
+            "text"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "gworkspace",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "gsheets_read_range",
+        "description": "Read cell values from a Google Sheets spreadsheet using A1 notation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "spreadsheet_id": {
+              "type": "string",
+              "description": "Spreadsheet ID"
+            },
+            "range": {
+              "type": "string",
+              "description": "A1 range, e.g. Sheet1!A1:D20"
+            }
+          },
+          "required": [
+            "spreadsheet_id",
+            "range"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "gworkspace",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "gsheets_update_cell",
+        "description": "Write a value into a specific cell of a Google Sheets spreadsheet.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "spreadsheet_id": {
+              "type": "string",
+              "description": "Spreadsheet ID"
+            },
+            "cell": {
+              "type": "string",
+              "description": "Cell ref, e.g. B5"
+            },
+            "value": {
+              "type": "string",
+              "description": "New cell value"
+            }
+          },
+          "required": [
+            "spreadsheet_id",
+            "cell",
+            "value"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "documents",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "pdf_extract_text",
+        "description": "Extract readable plain text from a local PDF file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pdf_path": {
+              "type": "string",
+              "description": "Path to PDF file"
+            }
+          },
+          "required": [
+            "pdf_path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "design",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "figma_get_file",
+        "description": "Fetch frames and component metadata from a Figma design file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_key": {
+              "type": "string",
+              "description": "Figma file key"
+            }
+          },
+          "required": [
+            "file_key"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "media",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "image_resize",
+        "description": "Resize a local PNG/JPEG image to specified width and height in pixels.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "image_path": {
+              "type": "string",
+              "description": "Source image path"
+            },
+            "width": {
+              "type": "integer",
+              "description": "Target width px"
+            },
+            "height": {
+              "type": "integer",
+              "description": "Target height px"
+            }
+          },
+          "required": [
+            "image_path",
+            "width",
+            "height"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "media",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "audio_transcribe",
+        "description": "Transcribe speech from a local audio file (MP3/WAV) into text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "audio_path": {
+              "type": "string",
+              "description": "Path to audio file"
+            }
+          },
+          "required": [
+            "audio_path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "media",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "video_extract_frames",
+        "description": "Extract PNG frames from a video file at a given interval in seconds.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "video_path": {
+              "type": "string",
+              "description": "Path to video file"
+            },
+            "interval_sec": {
+              "type": "integer",
+              "description": "Interval in seconds"
+            }
+          },
+          "required": [
+            "video_path",
+            "interval_sec"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "media",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "qr_generate",
+        "description": "Generate a PNG QR code image encoding a given URL or text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "string",
+              "description": "Text or URL to encode"
+            },
+            "output_path": {
+              "type": "string",
+              "description": "Output PNG path"
+            }
+          },
+          "required": [
+            "data",
+            "output_path"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "utilities",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "weather_get_forecast",
+        "description": "Get live current weather and 3-day forecast for a city.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "City name"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "utilities",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "translate_text",
+        "description": "Translate a text string into a target language using a translation service.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Text to translate"
+            },
+            "target_lang": {
+              "type": "string",
+              "description": "Target language code, e.g. en, de, ru"
+            }
+          },
+          "required": [
+            "text",
+            "target_lang"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "utilities",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "math_evaluate_expression",
+        "description": "Safely evaluate a numerical mathematical expression with high precision.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "string",
+              "description": "Math expression, e.g. (1234 * 567) / 89"
+            }
+          },
+          "required": [
+            "expression"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "system",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "shell_run_command",
+        "description": "Execute a shell command in the local terminal.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "Shell command to run"
+            }
+          },
+          "required": [
+            "command"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "system",
+    "schema": {
+      "type": "function",
+      "function": {
+        "name": "clipboard_read",
+        "description": "Read the current text stored in the user's OS clipboard.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    }
+  }
+]
