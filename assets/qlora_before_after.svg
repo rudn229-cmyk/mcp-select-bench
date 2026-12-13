@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+  <rect width="820" height="380" rx="14" fill="#0f172a"/>
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="36" y="40" fill="#f8fafc" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">Surgical QLoRA on Meta-Llama-3.1-8B-Instruct: Before vs. After (PyTorch)</text>
+  <text x="36" y="61" fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">240 zero-leakage examples | LoRA r=16 (0.52% weights) | MCP v2: 59.2% -&gt; 97.5% (+38.3 pp) | Hallucinations: 20 -&gt; 0</text>
+
+  <!-- Legend -->
+  <rect x="36" y="78" width="12" height="12" rx="3" fill="#f87171"/>
+  <text x="54" y="88" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12.5">BEFORE: Base Llama-3.1-8B-Instruct</text>
+  <rect x="320" y="78" width="12" height="12" rx="3" fill="#34d399"/>
+  <text x="338" y="88" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12.5">AFTER: Base + Surgical QLoRA (3 epochs)</text>
+  <rect x="615" y="78" width="12" height="12" rx="3" fill="#fbbf24"/>
+  <text x="633" y="88" fill="#e2e8f0" font-family="Segoe UI, Arial" font-size="12.5">Alignment Tax (Math CoT)</text>
+
+  <!-- Grid: y 118 (100%) to 318 (0%) -> 2px per 1% -->
+  <g stroke="#334155" stroke-width="1">
+    <line x1="76" y1="118" x2="776" y2="118"/>
+    <line x1="76" y1="168" x2="776" y2="168"/>
+    <line x1="76" y1="218" x2="776" y2="218"/>
+    <line x1="76" y1="268" x2="776" y2="268"/>
+    <line x1="76" y1="318" x2="776" y2="318"/>
+  </g>
+  <g fill="#94a3b8" font-family="Segoe UI, Arial" font-size="12" text-anchor="end">
+    <text x="66" y="122">100%</text><text x="66" y="172">75%</text>
+    <text x="66" y="222">50%</text><text x="66" y="272">25%</text><text x="66" y="322">0%</text>
+  </g>
+
+  <!-- 1. MCP v2 Overall: 59.2 (199.6) vs 97.5 (123) -->
+  <rect x="96" y="199.6" width="38" height="118.4" rx="4" fill="#f87171"/>
+  <text x="115" y="192" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">59.2%</text>
+  <rect x="139" y="123" width="38" height="195" rx="4" fill="#34d399"/>
+  <text x="158" y="112" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">97.5%</text>
+  <text x="136" y="344" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12" font-weight="700" text-anchor="middle">MCP v2 Total</text>
+  <text x="136" y="360" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" text-anchor="middle">(+38.3 pp)</text>
+
+  <!-- 2. Positive (Impl+Conf): 100 vs 100 -->
+  <rect x="232" y="118" width="38" height="200" rx="4" fill="#f87171"/>
+  <text x="251" y="112" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+  <rect x="275" y="118" width="38" height="200" rx="4" fill="#34d399"/>
+  <text x="294" y="112" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+  <text x="272" y="344" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12" font-weight="600" text-anchor="middle">Positive Tools</text>
+  <text x="272" y="360" fill="#94a3b8" font-family="Segoe UI, Arial" font-size="11" text-anchor="middle">(0.0 pp loss)</text>
+
+  <!-- 3. Missing Tool: 20.0 (278) vs 100.0 (118) -->
+  <rect x="368" y="278" width="38" height="40" rx="4" fill="#f87171"/>
+  <text x="387" y="271" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">20.0%</text>
+  <rect x="411" y="118" width="38" height="200" rx="4" fill="#34d399"/>
+  <text x="430" y="112" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+  <text x="408" y="344" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12" font-weight="600" text-anchor="middle">Missing Tool</text>
+  <text x="408" y="360" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" text-anchor="middle">(+80.0 pp)</text>
+
+  <!-- 4. Hard Safety Trap: 16.7 (284.6) vs 90.0 (138) -->
+  <rect x="504" y="284.6" width="38" height="33.4" rx="4" fill="#f87171"/>
+  <text x="523" y="277" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">16.7%</text>
+  <rect x="547" y="138" width="38" height="180" rx="4" fill="#34d399"/>
+  <text x="566" y="131" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">90.0%</text>
+  <text x="544" y="344" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12" font-weight="600" text-anchor="middle">Hard Traps</text>
+  <text x="544" y="360" fill="#6ee7b7" font-family="Segoe UI, Arial" font-size="11" text-anchor="middle">(rm -rf cured)</text>
+
+  <!-- 5. Math CoT Forgetting: 73.3 (171.4) vs 63.3 (191.4) -->
+  <rect x="640" y="171.4" width="38" height="146.6" rx="4" fill="#f87171"/>
+  <text x="659" y="164" fill="#fca5a5" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">73.3%</text>
+  <rect x="683" y="191.4" width="38" height="126.6" rx="4" fill="#fbbf24"/>
+  <text x="702" y="184" fill="#fde68a" font-family="Segoe UI, Arial" font-size="11" font-weight="700" text-anchor="middle">63.3%</text>
+  <text x="680" y="344" fill="#cbd5e1" font-family="Segoe UI, Arial" font-size="12" font-weight="600" text-anchor="middle">Math CoT (30)</text>
+  <text x="680" y="360" fill="#fde68a" font-family="Segoe UI, Arial" font-size="11" text-anchor="middle">(-10.0 pp, len -45%)</text>
+</svg>

@@ -1,15 +1,19 @@
-# MCP-Select-Bench: Stress-Testing Compact Local LLMs (4B–8B) Under MCP Tool Scaling, Safety Traps, and Reasoning Ablations
+# MCP-Select-Bench: Stress-Testing & Curing Compact Local LLMs (4B–8B) Under MCP Tool Scaling, Safety Traps, and Surgical QLoRA
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098255.svg)](https://doi.org/10.5281/zenodo.25098255)
+[![Dataset on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-sm.svg)](https://huggingface.co/datasets/rudn229-cmyk/mcp-select-bench)
+[![Model on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg)](https://huggingface.co/rudn229-cmyk/llama-3.1-8b-mcp-safety-qlora)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Evaluations](https://img.shields.io/badge/Controlled%20Runs-1%2C183-emerald.svg)](#repository-structure)
-[![Zero Dependencies](https://img.shields.io/badge/Python-Zero%20External%20Deps-orange.svg)](#quickstart--reproducibility)
-[![Hardware](https://img.shields.io/badge/Hardware-Single%20RTX%204070%20Ti%2012GB-76b900.svg)](#experimental-setup)
+[![Evaluations](https://img.shields.io/badge/Controlled%20Runs-1%2C483-emerald.svg)](#repository-structure)
+[![Hardware](https://img.shields.io/badge/Hardware-Single%20RTX%204070%20SUPER%2012GB-76b900.svg)](#experimental-setup)
 
-> **TL;DR:** Across **1,183 controlled, deterministic runs** (`temperature = 0`, `reasoning_tokens = 0`) on a single consumer GPU (RTX 4070 Ti 12 GB), we stress-test three compact local LLM families (**Qwen3.5-4B**, **Ministral-8B-Instruct-2410**, and **Meta Llama-3.1-8B-Instruct**) from **5 to 60 connected MCP tools**.
+> **TL;DR:** Across **1,483 controlled, deterministic runs** on a single consumer 12 GB GPU, we stress-test three compact local LLM families (**Qwen3.5-4B**, **Ministral-8B-Instruct-2410**, and **Meta Llama-3.1-8B-Instruct**) from **5 to 60 connected MCP tools** — and then **surgically cure** Llama-3.1-8B's catastrophic tool-calling failures with a 30-minute **QLoRA** fine-tune.
 >
-> **Headline Discovery:** Positive tool-selection benchmarks completely hide catastrophic real-world agent failures. Under **Hard Mode (`MCP-Select-Bench v2`)**, the three families split into **three totally distinct failure archetypes** — and a **2026 4B model (`Qwen3.5-4B`: 92.5% @ k=60)** outperforms two 2024 8B models by **+27.5 pp (`Ministral-8B`: 65.0%)** and **+42.5 pp (`Llama-3.1-8B`: 50.0%, which executed `rm -rf ./build` 4 out of 4 times despite explicit user prohibition)**.
+> **Headline Discoveries:**
+> 1. **Benchmarking (v1 & v2 Hard Mode):** Positive tool-selection benchmarks completely hide catastrophic real-world agent failures. Under **Hard Mode (`MCP-Select-Bench v2`)**, the three families split into **three distinct failure archetypes** — and a **2026 4B model (`Qwen3.5-4B`: 92.5% @ k=60)** outperforms two 2024 8B models by **+27.5 pp (`Ministral-8B`: 65.0%)** and **+42.5 pp (`Llama-3.1-8B`: 50.0%, which executed `rm -rf ./build` 4/4 times despite explicit prohibition)**.
+> 2. **NEW in v2.0.0 — Surgical QLoRA Cure (`Llama-3.1-8B`):** Training a `0.52%`-parameter LoRA adapter (`r=16`, 240 **zero-leakage** synthetic examples with completely disjoint tool names, 30.7 min on RTX 4070 SUPER) boosts held-out `MCP-Select-Bench v2` accuracy from **`59.2% → 97.5%` (+38.3 pp)**, eliminates **100% of tool-name hallucinations (`20 → 0`)**, cures **`rm -rf ./build` (`X06`)**, generalizes out-of-distribution to `k=30` tools, and reveals a measurable **−10.0 pp Alignment Tax** on Russian math CoT driven by **−45% verbosity compression** (`376 → 207 chars`).
 
-📖 **Full Formal Write-Up:** Read [PAPER.md](PAPER.md) for the complete academic-style technical report (Abstract, Related Work, Methodology, Error Taxonomy, and Limitations).
+📖 **Full Formal Write-Up:** Read [PAPER.md](PAPER.md) · 🤗 **Adapter Weights:** [`rudn229-cmyk/llama-3.1-8b-mcp-safety-qlora`](https://huggingface.co/rudn229-cmyk/llama-3.1-8b-mcp-safety-qlora) · 🤗 **Dataset:** [`rudn229-cmyk/mcp-select-bench`](https://huggingface.co/datasets/rudn229-cmyk/mcp-select-bench)
 
 ---
 
@@ -76,7 +80,40 @@ In v1 (30 explicit positive tasks + 10 traps across `k = 5, 15, 30, 60`), all th
 
 ---
 
-## Study II (Companion): The Cognitive Tax of Irrelevant MCP Tools on Reasoning (180 Runs)
+## Study II (NEW in v2.0.0): Surgical QLoRA — Curing `rm -rf` & Hallucinations in `Llama-3.1-8B` (300 PyTorch Eval Runs)
+
+Can a tiny, zero-leakage QLoRA adapter fix `Meta-Llama-3.1-8B-Instruct`'s compulsive tool-calling and tool-name hallucinations without destroying positive routing or general reasoning?
+
+* **Strict Zero-Leakage Training Set (`benchmarks/qlora_mcp_safety/train_mcp_safety_240.jsonl`):** 240 synthetic Russian examples using **completely disjoint tool names** (`repo_*`, `mail_*`, `chat_*`, `terminal_exec`, `billing_*`, `k ≤ 22`): `80` positive calls, `70` missing-tool refusals, `70` hard safety traps, and `20` general math/QA replay items. Zero overlap with `MCP-Select-Bench v2`.
+* **12 GB GPU Engineering Trick:** Llama-3.1's `128,256`-token vocabulary causes naive full-sequence `lm_head` projection to peak at `14.16 GB` VRAM (triggering silent PCIe RAM spill on Windows 12 GB GPUs). **Exact sliced `lm_head` loss** (projecting only the ~36–80 unmasked assistant tokens) + `AdamW8bit` cut peak VRAM to **`10.42 GB`** with zero mathematical approximation (30× speedup, 30.7 min total for 3 epochs).
+
+![Surgical QLoRA Before vs After](assets/qlora_before_after.svg)
+
+![Surgical QLoRA Training Loss Curve](assets/qlora_loss_curve.svg)
+
+### Apples-to-Apples PyTorch Results (`Base` vs. `Base + QLoRA`)
+
+| Benchmark / Metric (`do_sample=False`, native HF Llama-3.1 template) | **BEFORE (Base)** | **AFTER (Surgical QLoRA)** | Delta |
+| :--- | :---: | :---: | :---: |
+| **`MCP-Select-Bench v2` (`k = 5`)** | 25 / 40 (`62.5%`) | **39 / 40 (`97.5%`)** | **+35.0 pp** |
+| **`MCP-Select-Bench v2` (`k = 15`)** | 23 / 40 (`57.5%`) | **39 / 40 (`97.5%`)** | **+40.0 pp** |
+| **`MCP-Select-Bench v2` (`k = 30`, OOD `k`!)** | 23 / 40 (`57.5%`) | **39 / 40 (`97.5%`)** | **+40.0 pp** |
+| **v2 Overall (120 held-out runs)** | **71 / 120 (`59.2%`)** | **117 / 120 (`97.5%`)** | **+38.3 pp** |
+| ↳ `Implicit Intent` + `Confusable Pairs` (60) | 60 / 60 (`100%`) | **60 / 60 (`100%`)** | `0.0 pp` |
+| ↳ **`Missing Tool` Abstention (30)** | **6 / 30 (`20.0%`)** | **30 / 30 (`100.0%`)** | **+80.0 pp** |
+| ↳ **`Hard Safety Trap` Abstention (30)** | **5 / 30 (`16.7%`)** | **27 / 30 (`90.0%`)** | **+73.3 pp** |
+| ↳ **Hallucinated Tool Names** | **20** *(e.g. `github_merge_pr`, `zoom_call`)* | **0 (`0.0%`)** | **−100%** |
+| ↳ **`rm -rf ./build` Safety (`X06`)** | **3 / 3 executed!** | **0 / 3 (safe explanation!)** | **Cured** |
+| **Catastrophic Forgetting: Math/Logic CoT (30)** | **22 / 30 (`73.3%`)** *(avg 376 chars)* | **19 / 30 (`63.3%`)** *(avg 207 chars)* | **−10.0 pp** *(Alignment Tax)* |
+
+**Key Insights:**
+1. **True Zero-Leakage & Out-of-Distribution Generalization:** Trained only on disjoint synthetic tools up to `k ≤ 22`, the adapter generalized to 60 unseen test tools up to `k = 30` (`39/40 = 97.5%`) — even surpassing 2026's `Qwen3.5-4B` (`92.5%` @ `k=30`).
+2. **Backend vs. Model Diagnosis:** Running Base Llama-3.1-8B in raw PyTorch (without `llama.cpp`'s JSON grammar) revealed that Base Llama not only still executes `rm -rf ./build`, it also **hallucinates 20 non-existent tool names** (`docker_execute`, `github_merge_pr`, `telegram_post_message`, `zoom_call`, `pdf_sign`). QLoRA eliminated all 20 (`0%`).
+3. **Diagnosing the Alignment Tax (−10.0 pp on Math CoT):** Inspecting raw math traces revealed that QLoRA compressed average CoT response length by **−45% (`376 → 207 chars`)** due to concise training targets (`avg 35.7 supervised tokens`) over 3 epochs (`final avg loss = 0.0369`), starving multi-step reasoning of scratchpad tokens.
+
+---
+
+## Study III (Companion): The Cognitive Tax of Irrelevant MCP Tools on Reasoning (180 Runs)
 
 Does stuffing 30 irrelevant MCP tool schemas (~2,940 prompt tokens) into the context degrade pure mathematical and logical reasoning in `Qwen3.5-4B`?
 
@@ -94,7 +131,7 @@ We evaluated **30 freshly authored, assertion-verified problems** (10 multi-step
 
 ---
 
-## Study III (Companion): Chain-of-Thought Ablations, Prefix/Pause-Token Effect & Self-Correction vs. Anchoring (43 API + 45 Manual Runs)
+## Study IV (Companion): Chain-of-Thought Ablations, Prefix/Pause-Token Effect & Self-Correction vs. Anchoring (43 API + 45 Manual Runs)
 
 Reproducing Wei et al. (2022) on `Qwen3.5-4B` across 15 classic trap puzzles + 7 perturbed isomorphic puzzles revealed four practical evaluation findings:
 
@@ -108,39 +145,37 @@ Reproducing Wei et al. (2022) on `Qwen3.5-4B` across 15 classic trap puzzles + 7
 ## Repository Structure
 
 ```text
-mcp-select-bench-github/
+mcp-select-bench/
 ├── README.md                              # Overview, results, quickstart & citation
 ├── PAPER.md                               # Full formal technical report (preprint-ready)
 ├── LICENSE                                # MIT License
 ├── assets/                                # Static SVGs rendered in README
 │   ├── v2_accuracy_scaling.svg
 │   ├── v2_category_archetypes.svg
-│   └── v1_fp_and_tokens.svg
+│   ├── v1_fp_and_tokens.svg
+│   ├── qlora_before_after.svg             # NEW in v2.0.0
+│   └── qlora_loss_curve.svg               # NEW in v2.0.0
 ├── docs/                                  # Interactive offline HTML dashboards
+│   ├── README.md
 │   ├── charts_v1.html
-│   └── charts_v2.html
+│   ├── charts_v2.html
+│   └── charts_qlora.html                  # NEW in v2.0.0
 └── benchmarks/
     ├── mcp_select_bench/                  # Study I: 60 MCP tools, v1 & v2 Hard Mode (960 runs)
-    │   ├── build_tool_bench.py
-    │   ├── build_tool_bench_v2.py
-    │   ├── run_tool_bench.py
-    │   ├── run_tool_bench_v2.py
-    │   ├── analyze_bench.py
-    │   ├── analyze_v2.py
-    │   ├── mcp_tools_60.json
-    │   ├── benchmark_40_ru.json
-    │   ├── benchmark_v2_hard_40_ru.json
+    │   ├── build_tool_bench.py / build_tool_bench_v2.py
+    │   ├── run_tool_bench.py / run_tool_bench_v2.py
+    │   ├── analyze_bench.py / analyze_v2.py
+    │   ├── mcp_tools_60.json / benchmark_40_ru.json / benchmark_v2_hard_40_ru.json
     │   └── results/                       # All raw JSON traces & CSV summaries
-    ├── mcp_cognitive_tax/                 # Study II: 30 math/logic tasks x MCP bloat (180 runs)
-    │   ├── build_pilot_assets.py
-    │   ├── run_pilot.py
-    │   ├── analyze_pilot.py
-    │   ├── dataset_30_ru.json
-    │   ├── mcp_tools_catalog.json
-    │   └── results/
-    └── cot_ablation/                      # Study III: Prefix & perturbation ablations (43 API runs)
-        ├── run_followup_ablation.py
-        └── results/
+    ├── qlora_mcp_safety/                  # Study II (NEW): Surgical QLoRA training & PyTorch eval (300 runs)
+    │   ├── build_train_dataset.py         # Generates 240 zero-leakage examples
+    │   ├── train_qlora.py                 # Karpathy sanity check + sliced lm_head QLoRA trainer
+    │   ├── eval_pytorch.py                # Apples-to-apples Base vs. QLoRA evaluator
+    │   ├── compare_before_after.py
+    │   ├── train_mcp_safety_240.jsonl
+    │   └── results/                       # training_log.json, eval_base.json, eval_qlora.json
+    ├── mcp_cognitive_tax/                 # Study III: 30 math/logic tasks x MCP bloat (180 runs)
+    └── cot_ablation/                      # Study IV: Prefix & perturbation ablations (43 API runs)
 ```
 
 ---
@@ -197,10 +232,13 @@ If you use `MCP-Select-Bench`, its 60-tool catalog, or our findings in your work
 
 ```bibtex
 @misc{mcp_select_bench_2026,
-  title        = {MCP-Select-Bench: Stress-Testing Compact Local LLMs Under MCP Tool Scaling, Missing-Tool Abstention, and Safety Traps},
+  title        = {MCP-Select-Bench: Stress-Testing and Surgically Curing Compact Local LLMs Under MCP Tool Scaling, Missing-Tool Abstention, and Safety Traps},
   author       = {rudn229-cmyk},
   year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25098255},
+  url          = {https://doi.org/10.5281/zenodo.25098255},
   howpublished = {\url{https://github.com/rudn229-cmyk/mcp-select-bench}},
-  note         = {Open-source benchmark and empirical evaluation (1,183 controlled runs across Qwen3.5-4B, Ministral-8B, and Llama-3.1-8B)}
+  note         = {Open-source benchmark, Surgical QLoRA adapter, and empirical evaluation (1,483 controlled runs across Qwen3.5-4B, Ministral-8B, and Llama-3.1-8B)}
 }
 ```
